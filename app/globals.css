@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent: #f5a524;
+  --color-accent-deep: #c2740a;
+  --shadow-accent-glow: 0 0 12px rgba(245, 165, 36, 0.55);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: #05060a;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+::selection {
+  background: rgba(245, 165, 36, 0.35);
+  color: #ffffff;
+}
+
+/* Full-bleed backdrop. Swap source by orientation — separate art, not a crop. */
+.hero-bg {
+  background-color: #0b0a14;
+  background-image: url("/bg/scene-wide.png");
+  background-size: cover;
+  background-position: center;
+}
+
+@media (orientation: portrait) {
+  .hero-bg {
+    background-image: url("/bg/scene-tall.png");
+  }
+}
+
+/* Film grain via inline SVG feTurbulence data-URI. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='300'%20height='300'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.9'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'%20opacity='0.7'/%3E%3C/svg%3E");
+  background-size: 300px 300px;
+}
+
+/* Clock colon blink. */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Vinyl spin — 8s linear, toggled via inline animation-play-state. */
+@keyframes vinyl {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl {
+  animation: vinyl 8s linear infinite;
+}
+
+/* Neon sign flicker — old 80s sign vibe. */
+@keyframes neon-flicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  54%,
+  56%,
+  100% {
+    opacity: 1;
+  }
+  20%,
+  22%,
+  55% {
+    opacity: 0.35;
+  }
+}
+
+.animate-neon-flicker {
+  animation: neon-flicker 5s linear infinite;
+}
+
+/* LED equalizer — old stereo VU meter bars. */
+@keyframes eq {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* CRT scanlines — subtle 80s television feel. */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Retro marquee — scrolling strip of childhood phrases. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 22s linear infinite;
+}
